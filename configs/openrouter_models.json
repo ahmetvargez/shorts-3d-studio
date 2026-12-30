@@ -1,0 +1,30 @@
+{
+  "default": "anthropic/claude-sonnet-4",
+  "models": [
+    {
+      "id": "anthropic/claude-sonnet-4",
+      "label": "Claude Sonnet 4",
+      "notes": "Best balance of punchy storytelling, spatial reasoning, and strict JSON schema compliance."
+    },
+    {
+      "id": "google/gemini-2.5-pro",
+      "label": "Gemini 2.5 Pro",
+      "notes": "Strong structured output and multi-step scene planning."
+    },
+    {
+      "id": "google/gemini-2.5-flash",
+      "label": "Gemini 2.5 Flash",
+      "notes": "Very fast and low cost for rapid storyboard drafts."
+    },
+    {
+      "id": "openai/gpt-4.1",
+      "label": "GPT-4.1",
+      "notes": "Reliable structured JSON and camera direction."
+    },
+    {
+      "id": "deepseek/deepseek-chat-v3-0324",
+      "label": "DeepSeek V3",
+      "notes": "Budget-friendly option for high-volume short ideation."
+    }
+  ]
+}

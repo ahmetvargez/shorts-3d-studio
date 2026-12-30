@@ -1,0 +1,626 @@
+{
+  "$defs": {
+    "Beat": {
+      "description": "One narrative & visual beat locked to its synthesized voiceover window.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        },
+        "narration": {
+          "title": "Narration",
+          "type": "string"
+        },
+        "pause_after_s": {
+          "default": 0.22,
+          "maximum": 3.0,
+          "minimum": 0.0,
+          "title": "Pause After S",
+          "type": "number"
+        },
+        "start_s": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Start S",
+          "type": "number"
+        },
+        "end_s": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "End S",
+          "type": "number"
+        },
+        "words": {
+          "items": {
+            "$ref": "#/$defs/WordTiming"
+          },
+          "title": "Words",
+          "type": "array"
+        },
+        "camera": {
+          "$ref": "#/$defs/CameraSpec"
+        },
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/BeatAction"
+          },
+          "title": "Actions",
+          "type": "array"
+        },
+        "sfx_cue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sfx Cue"
+        },
+        "sfx_loop": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sfx Loop"
+        },
+        "sfx_volume": {
+          "default": 0.7,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Sfx Volume",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "narration"
+      ],
+      "title": "Beat",
+      "type": "object"
+    },
+    "BeatAction": {
+      "description": "Declarative action interpreted by Unity's ShortsDirector.",
+      "properties": {
+        "type": {
+          "enum": [
+            "spawn_asset",
+            "pop_in",
+            "move_to",
+            "rotate_to",
+            "spin",
+            "hide",
+            "set_material",
+            "set_vfx",
+            "set_water_level",
+            "set_cutaway",
+            "highlight",
+            "play_sfx",
+            "stop_sfx"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "target": {
+          "default": "",
+          "title": "Target",
+          "type": "string"
+        },
+        "asset_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset Id"
+        },
+        "primitive_shape": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Primitive Shape"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position"
+        },
+        "rotation": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rotation"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "material_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material Id"
+        },
+        "color_hex": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color Hex"
+        },
+        "vfx_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "toxic_gas",
+                "rain",
+                "airflow",
+                "sparks",
+                "warning_glow"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vfx Type"
+        },
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "intensity": {
+          "default": 1.0,
+          "maximum": 10.0,
+          "minimum": 0.0,
+          "title": "Intensity",
+          "type": "number"
+        },
+        "water_level": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Water Level"
+        },
+        "cutaway_plane": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cutaway Plane"
+        },
+        "spin_axis": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spin Axis"
+        },
+        "spin_dps": {
+          "default": 0.0,
+          "title": "Spin Dps",
+          "type": "number"
+        },
+        "sfx_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sfx Id"
+        },
+        "sfx_loop": {
+          "default": false,
+          "title": "Sfx Loop",
+          "type": "boolean"
+        },
+        "sfx_volume": {
+          "default": 0.7,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Sfx Volume",
+          "type": "number"
+        },
+        "delay_s": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Delay S",
+          "type": "number"
+        },
+        "duration_s": {
+          "default": 0.45,
+          "minimum": 0.0,
+          "title": "Duration S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "BeatAction",
+      "type": "object"
+    },
+    "CameraSpec": {
+      "description": "Vertical 9:16 camera choreography specification for a single beat.",
+      "properties": {
+        "mode": {
+          "default": "preset",
+          "enum": [
+            "preset",
+            "custom"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "preset": {
+          "default": "isometric_overview",
+          "title": "Preset",
+          "type": "string"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position"
+        },
+        "look_at": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Look At"
+        },
+        "fov": {
+          "default": 45.0,
+          "maximum": 90.0,
+          "minimum": 15.0,
+          "title": "Fov",
+          "type": "number"
+        },
+        "transition": {
+          "default": "smooth",
+          "enum": [
+            "cut",
+            "smooth",
+            "orbit"
+          ],
+          "title": "Transition",
+          "type": "string"
+        },
+        "transition_s": {
+          "default": 0.6,
+          "maximum": 5.0,
+          "minimum": 0.0,
+          "title": "Transition S",
+          "type": "number"
+        },
+        "orbit_speed_deg": {
+          "default": 0.0,
+          "maximum": 180.0,
+          "minimum": -180.0,
+          "title": "Orbit Speed Deg",
+          "type": "number"
+        },
+        "shake_intensity": {
+          "default": 0.0,
+          "maximum": 2.0,
+          "minimum": 0.0,
+          "title": "Shake Intensity",
+          "type": "number"
+        },
+        "shake_duration_s": {
+          "default": 0.0,
+          "maximum": 10.0,
+          "minimum": 0.0,
+          "title": "Shake Duration S",
+          "type": "number"
+        }
+      },
+      "title": "CameraSpec",
+      "type": "object"
+    },
+    "EnvironmentSpec": {
+      "description": "Global lighting, skybox HDRI, and ground plane settings.",
+      "properties": {
+        "hdri_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hdri Id"
+        },
+        "lighting_mood": {
+          "default": "daylight",
+          "title": "Lighting Mood",
+          "type": "string"
+        },
+        "ground_material_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ground Material Id"
+        },
+        "ambient_color_hex": {
+          "default": "#D7E3F0",
+          "title": "Ambient Color Hex",
+          "type": "string"
+        },
+        "sky_color_hex": {
+          "default": "#6B92B8",
+          "title": "Sky Color Hex",
+          "type": "string"
+        }
+      },
+      "title": "EnvironmentSpec",
+      "type": "object"
+    },
+    "VoiceSpec": {
+      "description": "Pluggable TTS settings stored directly with the storyboard.",
+      "properties": {
+        "provider": {
+          "default": "edge",
+          "title": "Provider",
+          "type": "string"
+        },
+        "voice": {
+          "default": "en-US-ChristopherNeural",
+          "title": "Voice",
+          "type": "string"
+        },
+        "rate": {
+          "default": "+5%",
+          "title": "Rate",
+          "type": "string"
+        },
+        "pitch": {
+          "default": "+0Hz",
+          "title": "Pitch",
+          "type": "string"
+        },
+        "subtitle_style": {
+          "default": "viral_yellow",
+          "title": "Subtitle Style",
+          "type": "string"
+        }
+      },
+      "title": "VoiceSpec",
+      "type": "object"
+    },
+    "WordTiming": {
+      "description": "Exact millisecond-level word timestamp emitted by TTS/alignment.",
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "start_s": {
+          "minimum": 0.0,
+          "title": "Start S",
+          "type": "number"
+        },
+        "end_s": {
+          "minimum": 0.0,
+          "title": "End S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "text",
+        "start_s",
+        "end_s"
+      ],
+      "title": "WordTiming",
+      "type": "object"
+    }
+  },
+  "description": "Top-level contract written by the AI director and consumed by Media + Unity.",
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "project_id": {
+      "title": "Project Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "fps": {
+      "default": 30,
+      "maximum": 120,
+      "minimum": 12,
+      "title": "Fps",
+      "type": "integer"
+    },
+    "width": {
+      "default": 1080,
+      "maximum": 4320,
+      "minimum": 240,
+      "title": "Width",
+      "type": "integer"
+    },
+    "height": {
+      "default": 1920,
+      "maximum": 4320,
+      "minimum": 240,
+      "title": "Height",
+      "type": "integer"
+    },
+    "voice": {
+      "$ref": "#/$defs/VoiceSpec"
+    },
+    "environment": {
+      "$ref": "#/$defs/EnvironmentSpec"
+    },
+    "assets_required": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assets Required",
+      "type": "array"
+    },
+    "sfx_required": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Sfx Required",
+      "type": "array"
+    },
+    "beats": {
+      "items": {
+        "$ref": "#/$defs/Beat"
+      },
+      "title": "Beats",
+      "type": "array"
+    },
+    "total_duration_s": {
+      "default": 0.0,
+      "minimum": 0.0,
+      "title": "Total Duration S",
+      "type": "number"
+    }
+  },
+  "required": [
+    "project_id",
+    "title"
+  ],
+  "title": "Storyboard",
+  "type": "object"
+}

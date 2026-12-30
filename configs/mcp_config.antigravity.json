@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "shorts-assets": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/ABSOLUTE/PATH/TO/shorts-3d-studio",
+        "run",
+        "shorts-assets-mcp"
+      ]
+    },
+    "shorts-media": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/ABSOLUTE/PATH/TO/shorts-3d-studio",
+        "run",
+        "shorts-media-mcp"
+      ]
+    },
+    "blender": {
+      "command": "uvx",
+      "args": [
+        "mcp-for-blender"
+      ]
+    },
+    "unity": {
+      "url": "http://localhost:8080/mcp"
+    }
+  }
+}

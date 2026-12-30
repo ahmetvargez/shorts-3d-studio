@@ -1,0 +1,20 @@
+{
+  "name": "com.shorts3dstudio.director",
+  "version": "0.1.0",
+  "displayName": "Shorts 3D Studio Director",
+  "description": "Data-driven vertical 9:16 scene director, procedural VFX, SFX engine, beat preview capturer, and Unity Recorder runner for AI-generated science & DIY shorts.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.2.1",
+    "com.unity.recorder": "5.0.0",
+    "com.unity.render-pipelines.universal": "17.0.3"
+  },
+  "samples": [
+    {
+      "displayName": "Starter SFX Pack (CC0 Procedural)",
+      "description": "10 royalty-free procedural WAV sound effects (pop, whoosh, concrete thud, toxic alarm/hiss, fan hum, rain storm, water drain, spark zap, success chime).",
+      "path": "Samples~/StarterSFX"
+    }
+  ],
+  "keywords": ["mcp", "ai", "shorts", "vertical-video", "recorder", "sfx", "automation"]
+}

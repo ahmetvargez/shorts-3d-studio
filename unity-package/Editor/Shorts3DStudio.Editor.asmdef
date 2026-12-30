@@ -1,0 +1,21 @@
+{
+  "name": "Shorts3DStudio.Editor",
+  "rootNamespace": "ShortsStudio.Editor",
+  "references": [
+    "Shorts3DStudio.Runtime",
+    "Unity.Recorder",
+    "Unity.Recorder.Editor",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

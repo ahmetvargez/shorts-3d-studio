@@ -1,0 +1,45 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets & local env
+.env
+.env.local
+
+# Generated renders & downloaded third-party asset caches
+output/
+renders/
+library/cache/
+library/models/
+library/materials/
+library/hdris/
+library/sfx/
+library/catalog.json
+
+# Keep starter procedural SFX bundled in the Unity package
+!unity-package/Samples~/StarterSFX/*.wav
+
+# Unity temporary folders (if opened in-place)
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+UserSettings/
+*.csproj
+*.sln
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

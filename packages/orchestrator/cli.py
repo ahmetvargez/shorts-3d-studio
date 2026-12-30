@@ -61,13 +61,29 @@ def run_storyboard(
     raw_video: Path | None = typer.Option(None, help="Path to raw_video.mp4 exported by Unity Recorder."),
     bgm: Path | None = typer.Option(None, help="Optional background music track."),
     sfx_volume: float = typer.Option(0.42, help="Mix level for Unity/simulated SFX audio track."),
+    sfx_backend: str = typer.Option("auto", help="On-demand SFX backend: auto, elevenlabs, freesound, procedural"),
 ) -> None:
-    """Execute audio-first TTS, ASS subtitles, optional simulated or Unity video compositing."""
+    """Execute audio-first TTS, on-demand SFX fulfillment, ASS subtitles, and compositing."""
     sb = Storyboard.model_validate_json(storyboard_path.read_text(encoding="utf-8"))
     work_dir = output_dir() / sb.project_id
     work_dir.mkdir(parents=True, exist_ok=True)
 
     async def _pipeline() -> dict:
+        async with connect_local_mcp("assets_mcp.server") as assets_sess:
+            console.print("[cyan]0/4[/cyan] Ensuring all storyboard SFX exist (cache -> AI/CC0 -> procedural)...")
+            sfx_res = await call_mcp_tool(
+                assets_sess,
+                "ensure_storyboard_sfx",
+                {
+                    "storyboard_path": str(storyboard_path.resolve()),
+                    "backend": sfx_backend,
+                },
+            )
+            console.print(
+                f"    SFX ready: [bold]{sfx_res['total']}[/bold] "
+                f"(cached: {sfx_res['cached']}, newly generated: {sfx_res['generated']})"
+            )
+
         async with connect_local_mcp("media_mcp.server") as media_sess:
             console.print("[cyan]1/4[/cyan] Synthesizing voiceover & stamping beat timestamps...")
             audio_res = await call_mcp_tool(

@@ -97,7 +97,14 @@ Every `Beat` and `BeatAction` supports audio cues:
 
 Unity's `VerticalRecorderRunner` sets `movie.AudioInputSettings.PreserveAudio = true`, so all SFX played by `SfxController` are baked cleanly into `raw_video.mp4` and mixed with the voiceover and optional BGM during final FFmpeg compositing (`--sfx-volume 0.42`).
 
-Want custom real-world foley? Drop any `.wav` file into `library/sfx/<my_sound>.wav` (end looping files with `_loop.wav`), register it with `register_custom_asset`, and run `shorts-studio sync-unity`.
+### Auto-Generating Missing SFX (4-Tier Fallback)
+If a storyboard requests an SFX ID that isn't in `library/sfx/` yet (e.g. `steel_hatch_slam` or `glass_shatter`), `shorts-assets-mcp` (`get_or_create_sfx` / `ensure_storyboard_sfx`) and `shorts-studio run-storyboard` resolve it automatically and cache it in `library/sfx/` + Unity:
+1. **Local Cache**: Reuses `library/sfx/<sfx_id>.wav` immediately if already generated/downloaded.
+2. **ElevenLabs Sound Effects API** *(optional `ELEVENLABS_API_KEY`)*: Calls `/v1/sound-generation` for realistic custom foley and loops (automatically uses `eleven_text_to_sound_v2` when `loopable=true`).
+3. **Freesound CC0 API** *(optional free `FREESOUND_API_KEY`)*: Downloads real Creative Commons 0 preview recordings and normalizes them to 44.1 kHz WAV.
+4. **Zero-Key Procedural Synthesizer Fallback** *(always free/offline)*: Synthesizes a custom WAV matching the inferred acoustic archetype (`shatter`, `explosion`, `impact`, `water`, `wind`, `motor`, `electric`, `alarm`, `chime`, or generic foley) so no cue is ever silent.
+
+You can also drop custom `.wav` files directly into `library/sfx/<my_sound>.wav` (end looping files with `_loop.wav`), register them with `register_custom_asset`, and run `shorts-studio sync-unity`.
 
 ---
 

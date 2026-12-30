@@ -8,7 +8,7 @@ from typing import Any
 
 from mcp.server.mcpserver import MCPServer
 
-from assets_mcp import ambientcg, catalog, polyhaven, sfx_synth
+from assets_mcp import ambientcg, catalog, polyhaven, sfx_resolver, sfx_synth
 from common.models import AssetCatalogEntry, AssetKind
 from common.paths import repo_root
 
@@ -86,6 +86,33 @@ def generate_starter_sfx(overwrite: bool = False, also_copy_to_unity_package: bo
         )
         registered.append(catalog.upsert_entry(entry).model_dump())
     return registered
+
+
+@mcp.tool()
+async def get_or_create_sfx(
+    sfx_id: str,
+    prompt: str = "",
+    duration_s: float | None = None,
+    loopable: bool | None = None,
+    backend: str = "auto",
+) -> dict[str, Any]:
+    """Resolve an SFX via 4 tiers: Local Cache -> ElevenLabs SFX -> Freesound CC0 -> Procedural Synth."""
+    return await sfx_resolver.resolve_or_generate_sfx(
+        sfx_id=sfx_id,
+        prompt=prompt,
+        duration_s=duration_s,
+        loopable=loopable,
+        backend=backend,
+    )
+
+
+@mcp.tool()
+async def ensure_storyboard_sfx(storyboard_path: str, backend: str = "auto") -> dict[str, Any]:
+    """Auto-resolve/generate every missing SFX referenced in a storyboard and sync to Unity."""
+    return await sfx_resolver.ensure_storyboard_sfx(
+        storyboard_path=Path(storyboard_path).expanduser().resolve(),
+        backend=backend,
+    )
 
 
 @mcp.tool()

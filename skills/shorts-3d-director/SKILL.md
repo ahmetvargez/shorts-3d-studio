@@ -29,7 +29,7 @@ Use this 7-stage protocol when the user asks to create a vertical 3D explainer s
 ### 3. Shared Asset & SFX Fulfillment
 - First call `shorts-assets.search_local_library(...)` to reuse existing models, materials, HDRIs, and SFX.
 - Fetch missing PBR textures/models from `search_polyhaven`/`download_polyhaven_asset` or `search_ambientcg`/`download_ambientcg_material`.
-- Call `shorts-assets.generate_starter_sfx()` if starter WAVs aren't seeded yet.
+- Call `shorts-assets.ensure_storyboard_sfx(storyboard_path)` to resolve all storyboard SFX automatically (Local Cache → ElevenLabs SFX → Freesound CC0 → Procedural Synthesizer), or call `shorts-assets.get_or_create_sfx(sfx_id, prompt, duration_s, loopable)` for individual custom cues.
 - For hero custom props not on Poly Haven, model them in Blender MCP, normalize with `blender/export_to_library.py`, and call `shorts-assets.register_custom_asset(...)`.
 
 ### 4. Sync to Unity
